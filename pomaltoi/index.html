@@ -1,6 +1,121 @@
+<!DOCTYPE html>
+<html lang="ro-RO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pomaltoi - Despre pomi și livezi</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:100,200,300,400,500,600,700,800,900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:100,200,300,400,500,600,700,800,900&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style099a.css">
+    
+    <style>
+        body { background-color: #ffffff; font-family: 'Montserrat', sans-serif; color: #464646; }
+        .header-text { color: #111; font-family: 'Montserrat', sans-serif; font-size: 54px; line-height: 60px; letter-spacing: 1px; font-weight: 300; text-transform: uppercase; }
+        .header-text-wrap { background-color: rgba(255,255,255, 0.85); border-color: rgba(255,255,255, 0.85); padding: 20px 40px; }
+        #main-nav { background-color: #ffffff; box-shadow: 0px 1px 5px rgba(58,58,58, 0.1); }
+        .logo-wrap a, #main-nav a, #main-nav .svg-inline--fa, #main-nav #s { color: #3a3a3a; }
+        #main-menu .sub-menu { background-color: #ffffff; border-color: rgba(58,58,58, 0.05); }
+        #main-menu .sub-menu a { border-color: rgba(58,58,58, 0.05); }
+        #main-menu a:hover, #main-menu li.current-menu-item > a { color: #3a3a3a; }
+        .page-content { background-color: #ffffff; }
+        .page-content h1, .page-content h2, .page-content h3, .page-content h4, .page-content h5, .page-content h6 { color: #3a3a3a; font-family: 'Montserrat', sans-serif; }
+        .page-content a { color: #ca9b52; }
+        .page-content a:hover { color: rgba(202,155,82, 0.8); }
+        .post-categories a { color: #7a7a7a; }
+        .post-meta, .post-date, .post-comments { color: #7a7a7a; }
+        .read-more a { border-color: #ca9b52; color: #ca9b52; }
+        .read-more a:hover { background-color: #ca9b52; color: #fff; }
+        #page-footer { background-color: #f6f6f6; color: #333333; }
+        #page-footer a { color: #333333; }
+        #page-footer a:hover { color: #ca9b52; }
+        .widget-title h2:before, .widget-title h2:after { border-color: #e8e8e8; }
+        .footer-widgets { border-color: #e0dbdb; }
+        .footer-socials a { color: #333333; }
+        .footer-socials a:hover { color: #ca9b52; }
+        
+        .entry-header { height: 450px; background-size: cover; background-position: center center; background-image: url('header-bg.jpg'); }
+        .logo-wrap { max-width: 250px; padding: 10px 0; }
+        .logo-wrap img { max-height: 55px; width: auto; }
+        
+        .boxed-wrapper { max-width: 1050px; margin: 0 auto; }
+        #main-nav > div, #featured-links, .main-content, .page-footer-inner { padding-left: 30px; padding-right: 30px; }
+        .main-container { width: calc(100% - 307px); float: left; }
+        .sidebar-right { width: 307px; float: right; padding-left: 37px; }
+        .blog-grid > li { width: calc((100% - 2 * 37px) / 3 - 2px); display: inline-block; vertical-align: top; margin-right: 37px; margin-bottom: 30px; }
+        .blog-grid > li:nth-of-type(3n+3) { margin-right: 0; }
+        .post-media img { width: 100%; height: auto; }
+        
+        .featured-link { width: calc((100% - 60px) / 4 - 1px); float: left; margin-right: 20px; position: relative; }
+        .featured-link:last-of-type { margin-right: 0; }
+        .featured-link img { width: 100%; height: auto; }
+        .featured-link h6 { background-color: rgba(255,255,255, 0.85); color: #464646; font-weight: 600; text-transform: uppercase; padding: 9px 20px; display: inline-block; }
+        
+        .footer-widgets > .kayn-widget { width: 30%; float: left; margin-right: 5%; }
+        .footer-widgets > .kayn-widget:nth-child(3n+3) { margin-right: 0; }
+        .copyright-info { float: right; }
+        .footer-socials { float: left; }
+        
+        /* --- ALINIERE MENIU --- */
+        #main-nav .boxed-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 77px;
+        }
+        .logo-wrap { float: none; margin-right: 40px; }
+        .main-menu-container {
+            float: none;
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            justify-content: flex-end;
+        }
+        .main-nav-search { float: none; margin-left: 20px; }
+        
+        @media screen and (max-width: 980px) {
+            #main-nav .boxed-wrapper { flex-wrap: wrap; justify-content: space-between; }
+            .main-menu-container { display: none; width: 100%; justify-content: center; }
+        }
+        /* ---------------------------- */
+        
+        @media screen and (max-width: 980px) {
+            .blog-grid > li { width: calc((100% - 37px) / 2 - 1px); }
+            .blog-grid > li:nth-of-type(2n+2) { margin-right: 0; }
+            .blog-grid > li:nth-of-type(3n+3) { margin-right: 37px; }
+        }
+        @media screen and (max-width: 640px) {
+            .blog-grid > li { width: 100%; margin-right: 0; }
+            .sidebar-right { width: 100%; float: none; padding-left: 0; }
+            .main-container { width: 100%; float: none; }
+            .featured-link { width: 100%; margin-right: 0; margin-bottom: 10px; }
+            .header-text { font-size: 32px; line-height: 38px; }
+        }
+        @media screen and (max-width: 1050px) {
+            .main-container { width: 100% !important; }
+            .sidebar-right { width: 100% !important; padding-left: 0 !important; }
+            .footer-widgets > .kayn-widget { width: 100%; margin-right: 0; margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body class="home blog wp-custom-logo">
+
+<div id="page-wrap">
+    <div id="page-header">
+        <div id="main-nav" class="clear-fix">
+            <div class="boxed-wrapper">
+                <div class="logo-wrap">
+                    <a href="index.html" title="pomaltoi" class="logo-img">
+                        <img src="logo.png" alt="pomaltoi">
+                    </a>
+                </div>
+                <div class="main-nav-search">
+                    <i class="fa fa-search"></i>
+                </div>
                 <nav class="main-menu-container">
                     <ul id="main-menu">
-                        <!-- Noul buton Preturi cu submeniu -->
+                        <!-- Noul meniu Preturi -->
                         <li class="menu-item menu-item-has-children">
                             <a href="#">PREȚURI 2026-2027</a>
                             <ul class="sub-menu">
@@ -8,10 +123,140 @@
                                 <li><a href="OFERTA-pomi-fructiferi-radacina-libera-2026-2027-scaled.jpg" target="_blank">Ofertă Pomi Fructiferi</a></li>
                             </ul>
                         </li>
-                        <!-- Restul meniului rămâne neschimbat -->
+                        
+                        <!-- Restul meniului -->
                         <li class="menu-item"><a href="#">Informații tehnice</a></li>
                         <li class="menu-item"><a href="#">Proiectare livezi</a></li>
                         <li class="menu-item"><a href="#">Întreabă specialistul</a></li>
                         <li class="menu-item"><a href="#">Contact</a></li>
                     </ul>
                 </nav>
+                <span class="mobile-menu-btn"><i class="fas fa-bars"></i></span>
+            </div>
+        </div>
+
+        <div class="entry-header">
+            <div class="cv-container">
+                <div class="cv-outer">
+                    <div class="cv-inner">
+                        <div class="header-text-wrap">
+                            <h1 class="header-text">Despre pomi și livezi</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <div id="featured-links" class="clear-fix" style="max-width: 1050px; margin: 0 auto; padding: 20px 30px;">
+            <div class="featured-link">
+                <img src="yt.jpg" alt="YouTube">
+                <a href="https://www.youtube.com/@PepinieraPOMALTOI/featured" target="_blank">
+                    <div class="cv-outer"><div class="cv-inner"><h6>Canalul Youtube</h6></div></div>
+                </a>
+            </div>
+            <div class="featured-link">
+                <img src="fb.jpg" alt="Facebook">
+                <a href="https://www.facebook.com/@Pepiniera.Pomaltoi" target="_blank">
+                    <div class="cv-outer"><div class="cv-inner"><h6>Facebook</h6></div></div>
+                </a>
+            </div>
+            <div class="featured-link">
+                <img src="magazin.jpg" alt="Magazin online">
+                <a href="https://elitegarden.ro/" target="_blank">
+                    <div class="cv-outer"><div class="cv-inner"><h6>Magazin online</h6></div></div>
+                </a>
+            </div>
+            <div class="featured-link">
+                <img src="intreaba.jpg" alt="Întreabă specialistul">
+                <a href="#">
+                    <div class="cv-outer"><div class="cv-inner"><h6>Întreabă specialistul</h6></div></div>
+                </a>
+            </div>
+        </div>
+
+        <div class="main-content clear-fix" style="max-width: 1050px; margin: 0 auto; padding: 40px 30px;">
+            <div class="main-container">
+                <ul class="blog-grid">
+                    <li><article class="blog-post clear-fix"><div class="post-media"><img src="articol1.jpg" alt=""></div><header class="post-header"><div class="post-categories"><a href="#">Proiectare livezi</a></div><h2 class="post-title"><a href="#">Proiectare livezi 2</a></h2><div class="post-meta"><span class="meta-sep">/</span> <a href="#" class="post-comments">Niciun comentariu</a></div></header><div class="post-content"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ac accumsan erat, facilisis efficitur diam. Nulla nisi est, blandit vel nisl quis, accumsan dignissim eros.</p></div><div class="read-more"><a href="#">Citește articolul...</a></div></article></li>
+                    <li><article class="blog-post clear-fix"><div class="post-media"><img src="articol2.jpg" alt=""></div><header class="post-header"><div class="post-categories"><a href="#">Proiectare livezi</a></div><h2 class="post-title"><a href="#">Proiectare livezi 1</a></h2><div class="post-meta"><span class="meta-sep">/</span> <a href="#" class="post-comments">Niciun comentariu</a></div></header><div class="post-content"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ac accumsan erat, facilisis efficitur diam. Nulla nisi est, blandit vel nisl quis, accumsan dignissim eros.</p></div><div class="read-more"><a href="#">Citește articolul...</a></div></article></li>
+                    <li><article class="blog-post clear-fix"><div class="post-media"><img src="articol3.jpg" alt=""></div><header class="post-header"><div class="post-categories"><a href="#">Informații tehnice</a>,&nbsp;&nbsp;<a href="#">Proiectare livezi</a></div><h2 class="post-title"><a href="#">Unde plantăm livada</a></h2><div class="post-meta"><span class="meta-sep">/</span> <a href="#" class="post-comments">Niciun comentariu</a></div></header><div class="post-content"><p>Pomicultura este modul intensiv de a exploata o suprafaţă de teren. Are nevoie de mai multă forţă de muncă manuală, faţă de alte sectoare ale agriculturii.</p></div><div class="read-more"><a href="#">Citește articolul...</a></div></article></li>
+                    <li><article class="blog-post clear-fix"><div class="post-media"><img src="articol4.jpg" alt=""></div><header class="post-header"><div class="post-categories"><a href="#">Oferta noastră</a></div><h2 class="post-title"><a href="#">Plante ornamentale 2024</a></h2><div class="post-meta"><span class="meta-sep">/</span> <a href="#" class="post-comments">Niciun comentariu</a></div></header><div class="post-content"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ac accumsan erat, facilisis efficitur diam. Nulla nisi est, blandit vel nisl quis, accumsan dignissim eros.</p></div><div class="read-more"><a href="#">Citește articolul...</a></div></article></li>
+                    <li><article class="blog-post clear-fix"><div class="post-media"><img src="articol5.jpg" alt=""></div><header class="post-header"><div class="post-categories"><a href="#">Oferta noastră</a></div><h2 class="post-title"><a href="#">Vița de vie 2024</a></h2><div class="post-meta"><span class="meta-sep">/</span> <a href="#" class="post-comments">Niciun comentariu</a></div></header><div class="post-content"><p>Nam malesuada non felis non aliquam. Donec blandit venenatis porttitor. Mauris tortor enim, tempor ac turpis id, luctus lobortis arcu.</p></div><div class="read-more"><a href="#">Citește articolul...</a></div></article></li>
+                    <li><article class="blog-post clear-fix"><div class="post-media"><img src="articol6.jpg" alt=""></div><header class="post-header"><div class="post-categories"><a href="#">Informații tehnice</a></div><h2 class="post-title"><a href="#">Plantarea pomilor</a></h2><div class="post-meta"><span class="meta-sep">/</span> <a href="#" class="post-comments">Niciun comentariu</a></div></header><div class="post-content"><p>Pomii sunt plantaţi pentru 20-30 de ani. Ocupă teren, cer timp şi bani, deci investiţia trebuie gândită bine. Plantaţiile sunt investiţii profitabile.</p></div><div class="read-more"><a href="#">Citește articolul...</a></div></article></li>
+                    <li><article class="blog-post clear-fix"><div class="post-media"><img src="articol7.jpg" alt=""></div><header class="post-header"><div class="post-categories"><a href="#">Oferta noastră</a></div><h2 class="post-title"><a href="#">Pomi fructiferi 2024</a></h2><div class="post-meta"><span class="meta-sep">/</span> <a href="#" class="post-comments">Niciun comentariu</a></div></header><div class="post-content"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse odio tortor, fringilla a felis non, scelerisque gravida risus.</p></div><div class="read-more"><a href="#">Citește articolul...</a></div></article></li>
+                    <li><article class="blog-post clear-fix"><div class="post-media"><img src="articol8.jpg" alt=""></div><header class="post-header"><div class="post-categories"><a href="#">Informații tehnice</a></div><h2 class="post-title"><a href="#">Tăieri la măr</a></h2><div class="post-meta"><span class="meta-sep">/</span> <a href="#" class="post-comments">Niciun comentariu</a></div></header><div class="post-content"><p>După rolul pe care îl au, tăierile pomilor se clasifică în: tăieri de formare a coroanei -la pomii tineri după plantare, taierile de rărire şi fructificare.</p></div><div class="read-more"><a href="#">Citește articolul...</a></div></article></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-right-wrap">
+                <aside class="sidebar-right">
+                    <div class="kayn-widget widget_search">
+                        <form role="search" method="get" class="clear-fix">
+                            <input type="search" placeholder="Căutare...">
+                            <span class="svg-fa-wrap"><i class="fa fa-search"></i></span>
+                            <input type="submit" value="st">
+                        </form>
+                    </div>
+                    <div class="kayn-widget widget_recent_entries">
+                        <div class="widget-title"><h2>Articole recente</h2></div>
+                        <ul>
+                            <li><a href="#">Proiectare livezi 2</a></li>
+                            <li><a href="#">Proiectare livezi 1</a></li>
+                            <li><a href="#">Unde plantăm livada</a></li>
+                            <li><a href="#">Plante ornamentale 2024</a></li>
+                            <li><a href="#">Vița de vie 2024</a></li>
+                        </ul>
+                    </div>
+                    <div class="kayn-widget widget_tag_cloud">
+                        <div class="widget-title"><h2>Tags</h2></div>
+                        <div class="tagcloud">
+                            <a href="#" class="tag-cloud-link">Măr</a>
+                            <a href="#" class="tag-cloud-link">Tăieri</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <footer id="page-footer" class="clear-fix">
+        <div class="page-footer-inner" style="max-width: 1050px; margin: 0 auto; padding: 0 30px;">
+            <div class="footer-widgets clear-fix">
+                <div class="kayn-widget widget_pages">
+                    <div class="widget-title"><h2>Info utile</h2></div>
+                    <ul>
+                        <li><a href="#">Despre modulele cookies</a></li>
+                        <li><a href="#">DESPRE NOI</a></li>
+                        <li><a href="#">oferta noastra preturi 2026-2027</a></li>
+                        <li><a href="#">Politica de confidențialitate</a></li>
+                        <li><a href="#">Termeni și condiții</a></li>
+                    </ul>
+                </div>
+                <div class="kayn-widget widget_media_video">
+                    <div class="widget-title"><h2>În actualitate</h2></div>
+                    <div style="width:100%;">
+                        <iframe width="100%" height="200" src="https://www.youtube.com/embed/jthewy0Isfw" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="kayn-widget widget_custom_html">
+                    <div class="widget-title"><h2>ANPC</h2></div>
+                    <ul>
+                        <li><a href="https://anpc.ro/ce-este-sal/" target="_blank"><img src="https://anpc.ro/wp-content/uploads/2022/06/SAL-01.png" alt="ANPC SAL" style="max-height: 50px;"></a></li>
+                        <li><a href="https://ec.europa.eu/consumers/odr/" target="_blank"><img src="https://ec.europa.eu/consumers/odr/main/res/logo/logo_sol.png" alt="ANPC SOL" style="max-height: 50px;"></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <div class="footer-socials">
+                    <a href="https://www.facebook.com/@Pepiniera.Pomaltoi" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/@PepinieraPOMALTOI" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="copyright-info">Pomaltoi - 2026 &copy;</div>
+            </div>
+        </div>
+    </footer>
+</div>
+</body>
+</html>
