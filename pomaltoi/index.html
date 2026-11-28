@@ -64,13 +64,21 @@
             justify-content: space-between;
             min-height: 77px;
         }
-        .logo-wrap { float: none; margin-right: 40px; }
+        .logo-wrap { 
+            float: none; 
+            margin-right: 20px; /* Am redus spațiul de la 40px la 20px */
+            flex-shrink: 0; /* Logo-ul nu se va micșora */
+        }
         .main-menu-container {
             float: none;
             display: flex;
             align-items: center;
             flex-grow: 1;
             justify-content: flex-end;
+        }
+        /* Fortează meniul să stea pe un singur rând */
+        #main-menu li a {
+            white-space: nowrap;
         }
         .main-nav-search { float: none; margin-left: 20px; }
         
@@ -115,12 +123,9 @@
                 </div>
                 <nav class="main-menu-container">
                     <ul id="main-menu">
-                        <!-- Modificare aici: Link direct catre preturi.html fara submeniu -->
                         <li class="menu-item">
                             <a href="preturi.html">PREȚURI 2026-2027</a>
                         </li>
-                        
-                        <!-- Restul meniului -->
                         <li class="menu-item"><a href="#">Informații tehnice</a></li>
                         <li class="menu-item"><a href="#">Proiectare livezi</a></li>
                         <li class="menu-item"><a href="#">Întreabă specialistul</a></li>
